@@ -1,0 +1,52 @@
+---
+interface Props {
+  width?: string;
+  height?: string;
+}
+
+const { width = "100%", height = "auto" } = Astro.props;
+
+const entries = [
+  {
+    date: "2026-12-09",
+    changes: ["'garden' now lives as a subpage of the main site's repo"],
+  },
+  {
+    date: "2026-11-15",
+    changes: [
+      "added type and status field to notes frontmatter",
+      "media is now hosted externally with cloudflare r2",
+    ],
+  },
+];
+---
+
+<section
+  class="changelog"
+  style={`--changelog-width: ${width}; --changelog-height: ${height};`}
+  aria-label="Changelog"
+>
+  <p><u>changelog:</u></p>
+  {entries.map((entry, index) => (
+    <details>
+      <summary>{entry.date}</summary>
+      <ul>
+        {entry.changes.map((change) => <li>{change}</li>)}
+      </ul>
+    </details>
+  ))}
+</section>
+
+<style>
+  .changelog {
+    box-sizing: border-box;
+    width: var(--changelog-width);
+    height: var(--changelog-height);
+    max-width: 100%;
+    overflow-y: auto;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+</style>

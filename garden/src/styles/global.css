@@ -48,6 +48,10 @@ img {
   gap: 3rem;
 }
 
+.note-content p {
+  text-align: justify;
+}
+
 .side-notes {
   padding-top: 2.5rem;
   font-size: 0.9rem;

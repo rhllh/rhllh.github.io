@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import Changelog from "../components/Changelog.astro"
 const pageTitle = "ry's digital garden";
 ---
 
@@ -12,16 +13,9 @@ const pageTitle = "ry's digital garden";
 
 	<p>i'm building this mainly with <a href="https://astro.build">astro</a>. it's still a work in progress!</p>
 
-	<!--
-	<h3>changelog:</h3>
-	<p>
-		2026-11-15
-		<ul>
-			<li>added type and status field to notes frontmatter</li>
-			<li>media is now hosted externally with cloudflare r2</li>
-		</ul>
-	</p>
+	<Changelog width="100%" height="auto" />
 
+	<!--
 	<h3>future features:</h3>
 	<p>
 		<ul>
