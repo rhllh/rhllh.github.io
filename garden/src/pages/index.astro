@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+const pageTitle = "ry's digital garden";
+---
+
+<BaseLayout pageTitle={pageTitle}>
+	<!-- This is the index page of my site. It's the first page that should be displayed when visiting it. -->
+
+	<p>hi there!</p>
+
+	<p>i'm ry, and this is my personal website where i keep notes of all the things i'm interested in.</p>
+
+	<p>i'm building this mainly with <a href="https://astro.build">astro</a>. it's still a work in progress!</p>
+
+	<!--
+	<h3>changelog:</h3>
+	<p>
+		2026-11-15
+		<ul>
+			<li>added type and status field to notes frontmatter</li>
+			<li>media is now hosted externally with cloudflare r2</li>
+		</ul>
+	</p>
+
+	<h3>future features:</h3>
+	<p>
+		<ul>
+			<li>add backlinks to immediate previous page</li>
+			<li>instead of side notes, a pop-up appears when hovering over highlighted text</li>
+		</ul>
+	</p>
+	-->
+
+	<p><a href={`${import.meta.env.BASE_URL}/notes`}>all notes</a></p>
+</BaseLayout>

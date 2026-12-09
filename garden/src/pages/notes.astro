@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteListItem from "../components/NoteListItem.astro";
+
+const pageTitle = "all notes";
+const publishedNotes = (await getCollection(
+  'notes',
+  ({ data }) => data.status === 'published'
+)).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+<BaseLayout pageTitle={pageTitle}>
+
+    <!-- This is the landing page that lists all my notes in reverse chrono order only -->
+
+    {
+        publishedNotes.map((note) => (
+            <NoteListItem class="post" url={`${import.meta.env.BASE_URL}/notes/${note.id}/`} 
+                    title={note.data.title} pubDate={note.data.pubDate} />
+        ))
+    }
+
+</BaseLayout>
+<style>
+    :global(.post) {
+        font-size: 2rem;
+    }
+</style>
