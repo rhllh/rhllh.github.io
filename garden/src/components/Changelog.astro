@@ -8,14 +8,23 @@ const { width = "100%", height = "auto" } = Astro.props;
 
 const entries = [
   {
+    date: "2026-09-10",
+    changes: [
+      "latest changelog is toggled open by default",
+      "each note now shows 'tended' date which is a little cuter than a posted date",
+      "all notes page is still orded by recency, but we don't need to see the dates"
+    ]
+  },
+  {
     date: "2026-12-09",
     changes: ["'garden' now lives as a subpage of the main site's repo"],
   },
   {
     date: "2026-11-15",
     changes: [
-      "added type and status field to notes frontmatter",
-      "media is now hosted externally with cloudflare r2",
+      "each note has a tag: journal, essay, article and working",
+      "each note also has a status: published and draft (not visible)",
+      "photos and videos are now hosted externally with cloudflare r2",
     ],
   },
 ];
@@ -28,7 +37,7 @@ const entries = [
 >
   <p><u>changelog:</u></p>
   {entries.map((entry, index) => (
-    <details>
+    <details open={index === 0}>
       <summary>{entry.date}</summary>
       <ul>
         {entry.changes.map((change) => <li>{change}</li>)}

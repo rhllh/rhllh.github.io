@@ -11,7 +11,8 @@ const notes = defineCollection({
       title: z.string(),
       type: z.enum(['working', 'article', 'essay', 'journal']).default('working'),
       status: z.enum(['draft', 'published']).default('draft'),
-      pubDate: z.date()
+      pubDate: z.date(),
+      tendDate: z.date()
     })
 });
 // Export a single `collections` object to register your collection(s)

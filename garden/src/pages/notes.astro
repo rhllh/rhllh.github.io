@@ -16,13 +16,13 @@ const publishedNotes = (await getCollection(
     {
         publishedNotes.map((note) => (
             <NoteListItem class="post" url={`${import.meta.env.BASE_URL}/notes/${note.id}/`} 
-                    title={note.data.title} pubDate={note.data.pubDate} />
+                    title={note.data.title} pubDate={note.data.pubDate} tendDate={note.data.tendDate} />
         ))
     }
 
 </BaseLayout>
 <style>
     :global(.post) {
-        font-size: 2rem;
+        font-size: 1.5rem;
     }
 </style>
