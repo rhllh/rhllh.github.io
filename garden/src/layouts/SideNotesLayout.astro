@@ -2,8 +2,12 @@
 import BaseLayout from './BaseLayout.astro';
 
 const { frontmatter } = Astro.props;
+const pubDate = frontmatter.pubDate.toLocaleDateString('en-SG', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 const tendDate = frontmatter.tendDate.toLocaleDateString('en-SG', {
-  weekday: 'long',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -17,7 +21,10 @@ const tendDate = frontmatter.tendDate.toLocaleDateString('en-SG', {
         <span class="post-tag">{frontmatter.type}</span>
       </div>
       <div class="post-date">
-        <span class="post-date">
+        <span class="planted-date">
+          🌱 <em><strong>planted:</strong> {pubDate}</em>
+        </span>
+        <span class="tended-date">
           🪴 <em><strong>tended:</strong> {tendDate}</em>
         </span>
       </div>
