@@ -1,0 +1,96 @@
+header {
+	margin-top: 40px;
+	border-bottom: solid 1px #000;
+}
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 120%;
+}
+
+.sidebar {
+	padding: 10px;
+	float: left;
+}
+
+nav {
+	display: flex;
+	gap: 3px;
+	padding-top: 1.5rem;
+}
+
+nav > a:link {
+	float: right;
+	padding: 7px;
+	text-decoration: none;
+	color: #000;
+	width: max-content;
+	margin-bottom: 2px;
+	border: solid 1px #000;
+	border-radius: 999px;
+}
+
+nav > a:hover {
+	padding: 7px;
+	text-decoration: none;
+	color: #fff;
+	background: #000000;
+	transition: 0.3s;
+	border-radius: 999px;
+}
+
+nav > a:visited {
+	padding: 7px;
+	text-decoration: none;
+	border: solid 1px #000;
+	border-radius: 999px;
+}
+
+.selected {
+	float: right;
+	padding: 7px;
+	text-decoration: none;
+	color: #fff;
+	width: max-content;
+	margin-bottom: 2px;
+	background: #000;
+	border: solid 1px #000;
+	border-radius: 999px;
+}
+
+main {
+	padding-top: 1.5rem;
+	padding-bottom: 1.5rem;
+	float: left;
+	width: 600px;
+	margin-left: 50px;
+}
+
+main > p { text-align: justify; }
+
+.standalone { padding-left: 15px; }
+
+.standalone > li + li { 
+	margin-top: 10px; 
+	text-align: justify;
+}
+
+@media screen and (max-width: 750px) {
+main { 
+	width: 90%;
+	padding-top: 0.5rem;
+	margin-left: 20px;
+}
+
+.sidebar {
+	width: 90%;
+	padding: 0px;
+	margin-left: 20px;
+	display: flex;
+	justify-content: space-between;
+	flex-flow: row-reverse;  
+}
+
+nav > a:link, nav > a:hover, .selected {float: left; clear: left; }
+}	
