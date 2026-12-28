@@ -25,6 +25,10 @@ nav {
 	padding-top: 1.5rem;
 }
 
+nav > a {
+	background-color: #fff;
+}
+
 nav > a:link {
 	float: right;
 	padding: 7px;
